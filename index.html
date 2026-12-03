@@ -233,6 +233,7 @@
         </div>
         <label class="sort">Sort
           <select id="sort" aria-label="Sort buildings">
+            <option value="num" selected>Numerical order</option>
             <option value="avail">Availability</option>
             <option value="leased">% leased</option>
             <option value="rent">Asking rent</option>
@@ -411,6 +412,7 @@ function filtered() {
     return true;
   });
   const cmp = {
+    num: (a, b) => (a.num ?? 999) - (b.num ?? 999),
     avail: (a, b) => (b.available ?? 0) - (a.available ?? 0) || b.availSf - a.availSf,
     leased: (a, b) => (b.leased ?? 0) - (a.leased ?? 0),
     rent: (a, b) => (b.askingNnn ?? -1) - (a.askingNnn ?? -1),
