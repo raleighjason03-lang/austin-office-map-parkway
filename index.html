@@ -486,8 +486,8 @@ function renderChrome(list) {
       <span class="idx" style="background:${tone(b.available)}">${b.num ?? "·"}</span>
       <span>
         <strong>${esc(b.name)}</strong>
-        <span class="quiet">${esc(b.address)} · ${esc(b.year)}</span>
-        <span class="meta quiet"><em>${compactSf(b.sf)} SF</em><em>${pct(b.leased)} leased</em><em>${compactSf(b.availSf)} avail</em><em>${b.askingNnn == null ? "—" : money(b.askingNnn, 0) + " NNN"}</em></span>
+        <span class="quiet">${esc(b.address)} | ${esc(b.year)} | ${esc((b.owner || "").split("\n")[0].trim() || "Not listed")}</span>
+        <span class="meta quiet">${[compactSf(b.sf) + " SF", pct(b.leased) + " leased", compactSf(b.availSf) + " avail", b.askingNnn == null ? "—" : money(b.askingNnn, 0) + " NNN"].join(" | ")}</span>
       </span>
     </button>`).join("") : '<p class="empty">No buildings match that filter.</p>';
   markers.forEach(({ el, b }) => {
