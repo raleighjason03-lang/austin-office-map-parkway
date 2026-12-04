@@ -33,7 +33,7 @@
   button { cursor: pointer; }
   .shell { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); }
   header.top {
-    display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 1.6rem;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem;
     padding: 1.05rem 1.2rem 1rem;
     border-bottom: 1px solid var(--line);
     background: color-mix(in srgb, var(--paper) 86%, var(--bg));
@@ -60,6 +60,26 @@
   }
   .comp-actions { display: flex; gap: 0.55rem; }
   .comps-block { margin-left: auto; }
+  .bar-group:not(.metric-block) {
+    justify-content: center;
+    min-height: 4.75rem;
+    padding: 0.5rem 0.9rem 0.55rem;
+    gap: 0.4rem;
+  }
+  .bar-group:not(.metric-block) .bar-label {
+    font-size: 1.2rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    padding-bottom: 0.3rem;
+  }
+  .bar-group:not(.metric-block) .chip,
+  .bar-group:not(.metric-block) .nav-btn {
+    min-height: 2.15rem;
+    padding: 0.28rem 0.85rem;
+    font-size: 0.85rem;
+    font-weight: 650;
+  }
+  .brand-lockup { min-height: 4.75rem; }
   .nav-btn { font-weight: 740; }
   .metric-block { align-items: center; }
   header.top .chip, header.top .nav-btn { min-height: 3rem; padding: 0.5rem 1.05rem; font-size: 1rem; font-weight: 740; }
@@ -285,6 +305,10 @@
               <input id="availMax" inputmode="decimal" placeholder="To" aria-label="Available SF to">
             </div>
             <button class="sort-opt" type="button" data-sort="leased">% Leased</button>
+            <div class="sort-range" data-for="leased" hidden>
+              <input id="leasedMin" inputmode="decimal" placeholder="From" aria-label="Percent leased from">
+              <input id="leasedMax" inputmode="decimal" placeholder="To" aria-label="Percent leased to">
+            </div>
             <button class="sort-opt" type="button" data-sort="sub">Sublease SF</button>
             <div class="sort-range" data-for="sub" hidden>
               <input id="subMin" inputmode="decimal" placeholder="From" aria-label="Sublease SF from">
@@ -470,6 +494,7 @@ function filtered() {
     if (band === "full" && b.availSf > 0) return false;
     if (!inRange(b.yearSort, "yearMin", "yearMax")) return false;
     if (!inRange(b.availSf, "availMin", "availMax")) return false;
+    if (!inRange(b.leased == null ? null : b.leased * 100, "leasedMin", "leasedMax")) return false;
     if (!inRange(b.subleaseSf, "subMin", "subMax")) return false;
     if (!inRange(b.askingNnn, "rentMin", "rentMax")) return false;
     if (!inRange(b.sf, "bsfMin", "bsfMax")) return false;
@@ -710,9 +735,9 @@ $("sortMenu").onclick = (e) => {
   refresh();
 };
 $("q").oninput = refresh;
-["yearMin","yearMax","availMin","availMax","subMin","subMax","rentMin","rentMax","bsfMin","bsfMax"].forEach((id) => { $(id).oninput = refresh; });
+["yearMin","yearMax","availMin","availMax","leasedMin","leasedMax","subMin","subMax","rentMin","rentMax","bsfMin","bsfMax"].forEach((id) => { $(id).oninput = refresh; });
 $("clearRanges").onclick = () => {
-  ["yearMin","yearMax","availMin","availMax","subMin","subMax","rentMin","rentMax","bsfMin","bsfMax"].forEach((id) => { $(id).value = ""; });
+  ["yearMin","yearMax","availMin","availMax","leasedMin","leasedMax","subMin","subMax","rentMin","rentMax","bsfMin","bsfMax"].forEach((id) => { $(id).value = ""; });
   refresh();
 };
 $("rows").onmouseover = (e) => {
