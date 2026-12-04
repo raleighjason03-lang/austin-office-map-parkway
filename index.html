@@ -33,22 +33,23 @@
   button { cursor: pointer; }
   .shell { height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr); }
   header.top {
-    display: flex; flex-wrap: wrap; align-items: flex-end; gap: 0.75rem 1.25rem;
-    padding: 0.75rem 1rem 0.7rem;
+    display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 1.6rem;
+    padding: 1.05rem 1.2rem 1rem;
     border-bottom: 1px solid var(--line);
     background: color-mix(in srgb, var(--paper) 86%, var(--bg));
   }
-  .brand { font-family: var(--display); font-weight: 640; font-size: 1.5rem; letter-spacing: -0.03em; line-height: 1; }
-  .sub { margin-top: 0.2rem; color: var(--muted); font-size: 0.8rem; }
-  .stats { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-  .bar-group { display: flex; flex-direction: column; align-items: flex-start; gap: 0.28rem; }
-  .bar-label { color: var(--muted); font-size: 0.68rem; font-weight: 640; letter-spacing: 0.08em; text-transform: uppercase; }
-  .comp-actions { display: flex; gap: 0.5rem; margin-left: auto; align-self: flex-end; }
-  .nav-btn { min-height: 3.15rem; padding: 0.6rem 1.25rem; font-size: 1rem; font-weight: 640; }
-  .metric-block { align-items: flex-end; }
-  .stat { min-width: 5.4rem; padding: 0.3rem 0.65rem 0.35rem; border: 1px solid var(--line); border-radius: 0.7rem; background: var(--paper); }
-  .stat b { display: block; font-family: var(--display); font-size: 1.05rem; letter-spacing: -0.03em; line-height: 1.1; }
-  .stat span { color: var(--muted); font-size: 0.68rem; letter-spacing: 0.04em; text-transform: uppercase; }
+  .brand { font-family: var(--display); font-weight: 640; font-size: 1.85rem; letter-spacing: -0.03em; line-height: 1; }
+  .sub { margin-top: 0.25rem; color: var(--muted); font-size: 0.95rem; }
+  .stats { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+  .bar-group { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; }
+  .bar-label { color: #0b2340; font-size: 1.05rem; font-weight: 800; letter-spacing: 0.01em; text-align: center; }
+  .comp-actions { display: flex; gap: 0.55rem; margin-left: auto; align-self: flex-end; }
+  .nav-btn { min-height: 3.4rem; padding: 0.7rem 1.4rem; font-size: 1.12rem; font-weight: 740; }
+  .metric-block { align-items: center; }
+  header.top .chip { min-height: 3rem; padding: 0.5rem 1.05rem; font-size: 1rem; font-weight: 740; }
+  .stat { min-width: 6.6rem; padding: 0.55rem 0.85rem 0.6rem; border: 1px solid var(--line); border-radius: 0.8rem; background: var(--paper); }
+  .stat b { display: block; font-family: var(--display); font-size: 1.4rem; letter-spacing: -0.03em; line-height: 1.1; }
+  .stat span { color: var(--muted); font-size: 0.78rem; letter-spacing: 0.04em; text-transform: uppercase; }
   .stage { position: relative; min-height: 0; }
   .rail {
     display: none; flex-direction: column; min-height: 0; background: var(--paper); border-right: 1px solid var(--line);
