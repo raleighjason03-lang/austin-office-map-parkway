@@ -85,8 +85,16 @@
     min-height: 2.4rem; padding: 0.4rem 0.7rem; font-size: 0.75rem;
   }
   .chip.on, .texty.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-  .sort { display: flex; align-items: center; gap: 0.45rem; color: var(--muted); font-size: 0.75rem; }
-  .sort select { height: 2.25rem; border: 1px solid var(--line); border-radius: 0.65rem; background: var(--bg); padding: 0 0.4rem; }
+  .sortbox { display: flex; flex-direction: column; gap: 0.4rem; }
+  .sort-toggle { width: 100%; text-align: left; border: 1px solid var(--line); background: var(--paper); border-radius: 0.7rem; min-height: 2.5rem; padding: 0.45rem 0.75rem; font-weight: 640; font-size: 0.85rem; }
+  .sort-menu { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 0.75rem; overflow: hidden; background: var(--paper); }
+  .sort-menu[hidden] { display: none; }
+  .sort-opt { width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; min-height: 2.4rem; padding: 0.45rem 0.75rem; font-size: 0.85rem; }
+  .sort-opt.on { background: var(--ink); color: var(--paper); }
+  .sort-range { display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem; padding: 0.45rem 0.55rem; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .sort-range[hidden] { display: none; }
+  .sort-range input { width: 100%; height: 2rem; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--paper); color: var(--ink); padding: 0 0.45rem; font: inherit; font-size: 0.8rem; }
+  .sort-menu .texty { margin: 0.4rem; align-self: start; min-height: 2rem; }
   .ranges { display: flex; flex-direction: column; gap: 0.35rem; }
   .range { display: grid; grid-template-columns: 5.4rem 1fr 1fr; gap: 0.3rem; align-items: center; color: var(--muted); font-size: 0.72rem; }
   .range input { width: 100%; height: 2rem; border: 1px solid var(--line); border-radius: 0.5rem; background: var(--bg); color: var(--ink); padding: 0 0.4rem; font: inherit; font-size: 0.8rem; }
@@ -258,25 +266,40 @@
           <button class="iconbtn rail-x" id="closeList" type="button" aria-label="Close list">✕</button>
         </div>
         <div class="chips" id="chips"></div>
-        <div class="ranges">
-          <label class="range">Year built <input id="yearMin" inputmode="decimal" placeholder="From" aria-label="Year built from"><input id="yearMax" inputmode="decimal" placeholder="To" aria-label="Year built to"></label>
-          <label class="range">% leased <input id="leasedMin" inputmode="decimal" placeholder="From" aria-label="Percent leased from"><input id="leasedMax" inputmode="decimal" placeholder="To" aria-label="Percent leased to"></label>
-          <label class="range">Sublease SF <input id="subMin" inputmode="decimal" placeholder="From" aria-label="Sublease SF from"><input id="subMax" inputmode="decimal" placeholder="To" aria-label="Sublease SF to"></label>
-          <label class="range">Ask NNN <input id="rentMin" inputmode="decimal" placeholder="From" aria-label="Asking rent from"><input id="rentMax" inputmode="decimal" placeholder="To" aria-label="Asking rent to"></label>
-          <label class="range">Building SF <input id="sfMin" inputmode="decimal" placeholder="From" aria-label="Building SF from"><input id="sfMax" inputmode="decimal" placeholder="To" aria-label="Building SF to"></label>
-          <button class="texty" id="clearRanges" type="button">Clear ranges</button>
+        <div class="sortbox">
+          <button class="sort-toggle" id="sortToggle" type="button" aria-expanded="false">Sort · Number</button>
+          <div class="sort-menu" id="sortMenu" hidden>
+            <button class="sort-opt on" type="button" data-sort="num">Number</button>
+            <button class="sort-opt" type="button" data-sort="name">Building Name</button>
+            <button class="sort-opt" type="button" data-sort="year">Year Built</button>
+            <div class="sort-range" data-for="year" hidden>
+              <input id="yearMin" inputmode="decimal" placeholder="From" aria-label="Year built from">
+              <input id="yearMax" inputmode="decimal" placeholder="To" aria-label="Year built to">
+            </div>
+            <button class="sort-opt" type="button" data-sort="sf">SF</button>
+            <div class="sort-range" data-for="sf" hidden>
+              <input id="availMin" inputmode="decimal" placeholder="From" aria-label="Available SF from">
+              <input id="availMax" inputmode="decimal" placeholder="To" aria-label="Available SF to">
+            </div>
+            <button class="sort-opt" type="button" data-sort="leased">% Leased</button>
+            <button class="sort-opt" type="button" data-sort="sub">Sublease SF</button>
+            <div class="sort-range" data-for="sub" hidden>
+              <input id="subMin" inputmode="decimal" placeholder="From" aria-label="Sublease SF from">
+              <input id="subMax" inputmode="decimal" placeholder="To" aria-label="Sublease SF to">
+            </div>
+            <button class="sort-opt" type="button" data-sort="rent">Asking Rent</button>
+            <div class="sort-range" data-for="rent" hidden>
+              <input id="rentMin" inputmode="decimal" placeholder="From" aria-label="Asking rent from">
+              <input id="rentMax" inputmode="decimal" placeholder="To" aria-label="Asking rent to">
+            </div>
+            <button class="sort-opt" type="button" data-sort="bsf">Building SF</button>
+            <div class="sort-range" data-for="bsf" hidden>
+              <input id="bsfMin" inputmode="decimal" placeholder="From" aria-label="Building SF from">
+              <input id="bsfMax" inputmode="decimal" placeholder="To" aria-label="Building SF to">
+            </div>
+            <button class="texty" id="clearRanges" type="button">Clear ranges</button>
+          </div>
         </div>
-        <label class="sort">Sort
-          <select id="sort" aria-label="Sort buildings">
-            <option value="num" selected>Numerical order</option>
-            <option value="avail">Availability</option>
-            <option value="leased">% leased</option>
-            <option value="rent">Asking rent</option>
-            <option value="sf">Building size</option>
-            <option value="year">Year built</option>
-            <option value="name">Name</option>
-          </select>
-        </label>
       </div>
       <div class="rows" id="rows"></div>
     </aside>
@@ -353,6 +376,7 @@ const BANDS = [
 let band = "all";
 let market = "CBD";
 let activeId = null;
+let sortKey = "num";
 const markers = new Map();
 let map;
 
@@ -442,22 +466,23 @@ function filtered() {
     if (band === "legacy" && !(b.yearSort && b.yearSort < 2000)) return false;
     if (band === "full" && b.availSf > 0) return false;
     if (!inRange(b.yearSort, "yearMin", "yearMax")) return false;
-    if (!inRange(b.leased == null ? null : b.leased * 100, "leasedMin", "leasedMax")) return false;
+    if (!inRange(b.availSf, "availMin", "availMax")) return false;
     if (!inRange(b.subleaseSf, "subMin", "subMax")) return false;
     if (!inRange(b.askingNnn, "rentMin", "rentMax")) return false;
-    if (!inRange(b.sf, "sfMin", "sfMax")) return false;
+    if (!inRange(b.sf, "bsfMin", "bsfMax")) return false;
     return true;
   });
   const cmp = {
     num: (a, b) => (a.num ?? 999) - (b.num ?? 999),
-    avail: (a, b) => (b.available ?? 0) - (a.available ?? 0) || b.availSf - a.availSf,
-    leased: (a, b) => (b.leased ?? 0) - (a.leased ?? 0),
-    rent: (a, b) => (b.askingNnn ?? -1) - (a.askingNnn ?? -1),
-    sf: (a, b) => b.sf - a.sf,
-    year: (a, b) => (b.yearSort ?? 0) - (a.yearSort ?? 0),
     name: (a, b) => a.name.localeCompare(b.name),
+    year: (a, b) => (b.yearSort ?? 0) - (a.yearSort ?? 0),
+    sf: (a, b) => b.availSf - a.availSf,
+    leased: (a, b) => (b.leased ?? 0) - (a.leased ?? 0),
+    sub: (a, b) => b.subleaseSf - a.subleaseSf,
+    rent: (a, b) => (b.askingNnn ?? -1) - (a.askingNnn ?? -1),
+    bsf: (a, b) => b.sf - a.sf,
   };
-  return list.sort(cmp[$("sort").value]);
+  return list.sort(cmp[sortKey]);
 }
 function renderChrome(list) {
   const total = list.reduce((s, b) => s + b.sf, 0);
@@ -666,11 +691,25 @@ $("chips").onclick = (e) => {
   [...$("chips").children].forEach((c) => c.classList.toggle("on", c.dataset.band === band));
   refresh();
 };
+const SORT_LABEL = { num: "Number", name: "Building Name", year: "Year Built", sf: "SF", leased: "% Leased", sub: "Sublease SF", rent: "Asking Rent", bsf: "Building SF" };
+function syncSort() {
+  $("sortToggle").textContent = "Sort · " + SORT_LABEL[sortKey];
+  $("sortToggle").setAttribute("aria-expanded", String(!$("sortMenu").hidden));
+  document.querySelectorAll(".sort-opt").forEach((btn) => btn.classList.toggle("on", btn.dataset.sort === sortKey));
+  document.querySelectorAll(".sort-range").forEach((row) => { row.hidden = row.dataset.for !== sortKey; });
+}
+$("sortToggle").onclick = () => { $("sortMenu").hidden = !$("sortMenu").hidden; syncSort(); };
+$("sortMenu").onclick = (e) => {
+  const btn = e.target.closest("[data-sort]");
+  if (!btn) return;
+  sortKey = btn.dataset.sort;
+  syncSort();
+  refresh();
+};
 $("q").oninput = refresh;
-$("sort").onchange = refresh;
-["yearMin","yearMax","leasedMin","leasedMax","subMin","subMax","rentMin","rentMax","sfMin","sfMax"].forEach((id) => { $(id).oninput = refresh; });
+["yearMin","yearMax","availMin","availMax","subMin","subMax","rentMin","rentMax","bsfMin","bsfMax"].forEach((id) => { $(id).oninput = refresh; });
 $("clearRanges").onclick = () => {
-  ["yearMin","yearMax","leasedMin","leasedMax","subMin","subMax","rentMin","rentMax","sfMin","sfMax"].forEach((id) => { $(id).value = ""; });
+  ["yearMin","yearMax","availMin","availMax","subMin","subMax","rentMin","rentMax","bsfMin","bsfMax"].forEach((id) => { $(id).value = ""; });
   refresh();
 };
 $("rows").onmouseover = (e) => {
