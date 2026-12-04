@@ -40,7 +40,12 @@
   }
   .brand { font-family: var(--display); font-weight: 640; font-size: 1.5rem; letter-spacing: -0.03em; line-height: 1; }
   .sub { margin-top: 0.2rem; color: var(--muted); font-size: 0.8rem; }
-  .stats { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-left: auto; }
+  .stats { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .bar-group { display: flex; flex-direction: column; align-items: flex-start; gap: 0.28rem; }
+  .bar-label { color: var(--muted); font-size: 0.68rem; font-weight: 640; letter-spacing: 0.08em; text-transform: uppercase; }
+  .comp-actions { display: flex; gap: 0.5rem; margin-left: auto; align-self: flex-end; }
+  .nav-btn { min-height: 3.15rem; padding: 0.6rem 1.25rem; font-size: 1rem; font-weight: 640; }
+  .metric-block { align-items: flex-end; }
   .stat { min-width: 5.4rem; padding: 0.3rem 0.65rem 0.35rem; border: 1px solid var(--line); border-radius: 0.7rem; background: var(--paper); }
   .stat b { display: block; font-family: var(--display); font-size: 1.05rem; letter-spacing: -0.03em; line-height: 1.1; }
   .stat span { color: var(--muted); font-size: 0.68rem; letter-spacing: 0.04em; text-transform: uppercase; }
@@ -209,13 +214,21 @@
         <div class="fresh" id="fresh"></div>
       </div>
     </div>
-    <div class="chips" id="markets">
-      <button class="chip on" type="button" data-market="CBD">CBD</button>
-      <button class="chip" type="button" data-market="Domain">Domain</button>
+    <div class="bar-group">
+      <span class="bar-label">Submarkets</span>
+      <div class="chips" id="markets">
+        <button class="chip on" type="button" data-market="CBD">CBD</button>
+        <button class="chip" type="button" data-market="Domain">Domain</button>
+      </div>
     </div>
-    <button class="texty" id="openSales" type="button">Sale comps</button>
-    <button class="texty" id="openLeases" type="button">Lease comps</button>
-    <div class="stats" id="stats"></div>
+    <div class="comp-actions">
+      <button class="texty nav-btn" id="openSales" type="button">Sale comps</button>
+      <button class="texty nav-btn" id="openLeases" type="button">Lease comps</button>
+    </div>
+    <div class="bar-group metric-block">
+      <span class="bar-label">Weighted Average Building Metrics</span>
+      <div class="stats" id="stats"></div>
+    </div>
   </header>
   <div class="stage">
     <aside class="rail" id="rail">
